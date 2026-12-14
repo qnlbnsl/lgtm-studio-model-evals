@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/qnlbnsl/lgtm-studio-model-evals/schemas/report.schema.json",
+  "title": "Model evaluation report",
+  "description": "One result: how one model did on one type of task. It holds nothing else.",
+  "type": "object",
+  "properties": {
+    "schema": {"const": 1},
+    "model": {"type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-z0-9][a-z0-9._-]*$"},
+    "task_type": {"type": "string", "minLength": 1, "maxLength": 48, "pattern": "^[a-z][a-z0-9_]*$"},
+    "score": {"type": "number", "minimum": 0, "maximum": 100}
+  },
+  "required": ["schema", "model", "task_type", "score"],
+  "additionalProperties": false
+}

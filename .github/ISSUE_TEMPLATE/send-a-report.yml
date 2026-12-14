@@ -1,0 +1,33 @@
+name: Send a report
+description: Share how a model did on a type of task.
+title: "Report: "
+labels: ["report"]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      placeholder: claude-opus-5-5
+    validations:
+      required: true
+  - type: input
+    id: task_type
+    attributes:
+      label: Task type
+      placeholder: code_review
+    validations:
+      required: true
+  - type: input
+    id: score
+    attributes:
+      label: Score
+      description: A number from 0 to 100.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send
+      options:
+        - label: This report holds no conversation text, code, file names or names of people.
+          required: true
